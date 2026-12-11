@@ -32,6 +32,7 @@ body > main, .site-footer { position: relative; z-index: 1; }
 .banner-title { font-size: clamp(32px, 4.2vw, 56px); line-height: 1.12; letter-spacing: -1.4px; }
 .banner-title span { color: #b4f56e; display: block; }
 .banner-slogan { font-size: 19px; font-weight: 600; color: #e2eadf; margin-bottom: 8px; }
+.banner-actions { display: flex; flex-wrap: wrap; gap: 10px; }
 .banner-devices { --demo-size: 220px; --demo-gap: 32px; position: absolute; z-index: -2; top: -90px; right: -96px; width: calc(var(--demo-size) * 3 + var(--demo-gap) * 2); height: calc(100% + 180px); transform: rotate(-14deg); transform-origin: 50% 0; }
 .banner-track { display: flex; flex-direction: column; width: 100%; }
 .banner-track.is-loop-ready { animation: demo-scroll 52s linear infinite; }
