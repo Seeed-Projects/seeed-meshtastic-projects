@@ -1,4 +1,4 @@
-import { initHubMotion } from './hub-motion.js?v=20261021-real-photos';
+import { initHubMotion } from './hub-motion.js?v=20261211-carousel';
 import { matchesProject } from './search.js';
 import { mountProjectForm } from './project-form.js?v=20261105-required-email';
 import { CATEGORIES, PRODUCTS, ACTIVITIES, REPO_URL } from './config.js';
