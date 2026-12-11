@@ -31,10 +31,17 @@ body > main, .site-footer { position: relative; z-index: 1; }
 .board-slide .banner-label, .board-slide .banner-title span { color: #387023; }
 .board-slide .banner-slogan { color: var(--ink); }
 .board-photo { width: 45%; mix-blend-mode: multiply; }
-.carousel-nav { position: absolute; z-index: 3; bottom: 16px; left: 24px; display: flex; align-items: center; gap: 2px; background: #10251e; color: white; border-radius: 99px; }
+.carousel-nav { position: absolute; inset: 0; z-index: 3; pointer-events: none; color: white; }
 .carousel-nav[hidden] { display: none; }
-.carousel-nav button { background: transparent; border: 0; color: inherit; width: 44px; height: 44px; font-size: 20px; }
-.carousel-position { font-size: 13px; font-variant-numeric: tabular-nums; }
+.carousel-nav button {
+  position: absolute; top: 50%; transform: translateY(-50%); pointer-events: auto;
+  display: grid; place-items: center; width: 44px; height: 44px; padding: 0;
+  border: 1px solid #ffffff70; border-radius: 50%; background: #10251ee8; color: inherit; font-size: 20px;
+}
+.carousel-nav [data-slide-step="-1"] { left: var(--arrow-inset, 12px); }
+.carousel-nav [data-slide-step="1"] { right: var(--arrow-inset, 12px); }
+.carousel-nav button:hover { background: #10251e; }
+.carousel-position { position: absolute; bottom: 16px; left: 24px; padding: 5px 12px; border-radius: 99px; background: #10251e; font-size: 13px; font-variant-numeric: tabular-nums; }
 /* Clip the oversized track without creating an inner scroll area for focused controls. */
 .campaign-banner { position: relative; display: flex; align-items: center; min-height: 450px; overflow: clip; background: #071613; color: white; isolation: isolate; }
 .campaign-banner::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(90deg,#071613f5 0%,#071613df 27%,#07161365 55%,#07161320 100%),linear-gradient(0deg,#07161399,transparent 35%); }
@@ -214,7 +221,9 @@ body > main, .site-footer { position: relative; z-index: 1; }
   .board-slide { flex-direction: column; align-items: stretch; justify-content: flex-start; padding-bottom: 64px; }
   .board-photo { width: min(64%, 260px); align-self: center; margin: auto; }
   .campaign-banner { min-height: 560px; align-items: flex-start; }
-  .banner-copy { padding: 32px 26px; gap: 14px; }
+  .product-carousel { --arrow-inset: 4px; }
+  .product-carousel .button { max-width: 100%; padding-inline: 10px; white-space: normal; text-align: center; }
+  .banner-copy { padding: 32px 52px; gap: 14px; }
   .banner-title { font-size: 38px; }
   .banner-slogan { font-size: 16px; }
   .banner-devices { --demo-size: 130px; --demo-gap: 22px; top: 230px; right: -46px; transform: rotate(-12deg); }
