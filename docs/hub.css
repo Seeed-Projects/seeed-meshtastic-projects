@@ -24,8 +24,19 @@ body > main, .site-footer { position: relative; z-index: 1; }
 .home { padding-top: 56px; }
 .pill-badge { display: inline-flex; align-items: center; gap: 10px; padding: 7px 14px; border: 1px solid #d6e6b6; background: #f6faee; border-radius: 999px; font-size: 13px; font-weight: 600; color: var(--blue); }
 .home h1 { margin: 20px 0 32px; font-size: clamp(36px, 5vw, 60px); line-height: 1.08; letter-spacing: -1.5px; color: var(--blue); max-width: 1120px; }
+.product-carousel { position: relative; border-radius: 24px; overflow: clip; box-shadow: 0 16px 40px #173d201c; }
+.product-slides { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.product-slides > div { flex: 0 0 100%; min-width: 0; scroll-snap-align: start; }
+.board-slide { display: flex; align-items: center; justify-content: space-between; background: #eaf3e6; color: var(--blue-deep); }
+.board-slide .banner-label, .board-slide .banner-title span { color: #387023; }
+.board-slide .banner-slogan { color: var(--ink); }
+.board-photo { width: 45%; mix-blend-mode: multiply; }
+.carousel-nav { position: absolute; z-index: 3; bottom: 16px; left: 24px; display: flex; align-items: center; gap: 2px; background: #10251e; color: white; border-radius: 99px; }
+.carousel-nav[hidden] { display: none; }
+.carousel-nav button { background: transparent; border: 0; color: inherit; width: 44px; height: 44px; font-size: 20px; }
+.carousel-position { font-size: 13px; font-variant-numeric: tabular-nums; }
 /* Clip the oversized track without creating an inner scroll area for focused controls. */
-.campaign-banner { position: relative; display: flex; align-items: center; min-height: 450px; overflow: clip; border-radius: 24px; background: #071613; color: white; box-shadow: 0 16px 40px #173d201c; isolation: isolate; }
+.campaign-banner { position: relative; display: flex; align-items: center; min-height: 450px; overflow: clip; background: #071613; color: white; isolation: isolate; }
 .campaign-banner::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(90deg,#071613f5 0%,#071613df 27%,#07161365 55%,#07161320 100%),linear-gradient(0deg,#07161399,transparent 35%); }
 .banner-copy { display: flex; flex-direction: column; align-items: flex-start; gap: 18px; padding: 60px; position: relative; z-index: 1; max-width: 640px; }
 .banner-label { display: inline-flex; align-items: center; gap: 10px; font-size: 12px; font-weight: 700; letter-spacing: 1.4px; text-transform: uppercase; color: #c9e58f; }
@@ -200,6 +211,8 @@ body > main, .site-footer { position: relative; z-index: 1; }
   .brand .sensecap-logo { width: 100px; }
   .home { padding-top: 32px; }
   .shell { width: calc(100% - 32px); }
+  .board-slide { flex-direction: column; align-items: stretch; justify-content: flex-start; padding-bottom: 64px; }
+  .board-photo { width: min(64%, 260px); align-self: center; margin: auto; }
   .campaign-banner { min-height: 560px; align-items: flex-start; }
   .banner-copy { padding: 32px 26px; gap: 14px; }
   .banner-title { font-size: 38px; }
