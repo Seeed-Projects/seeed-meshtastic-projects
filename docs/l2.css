@@ -1,4 +1,4 @@
-/* L2 Pro activity: dark background, Seeed green accents, interactive mesh. */
+/* L2 activity: dark background, Seeed green accents, interactive mesh. */
 .l2-page { position: relative; background: radial-gradient(ellipse at 8% 30%, #16261665, transparent 35%), radial-gradient(ellipse at 96% 65%, #12302d50, transparent 35%), #050a0b; color: #e8efec; }
 .l2-page main, .l2-footer { position: relative; z-index: 1; }
 .l2-page .shell { width: min(1320px, calc(100% - 96px)); }
@@ -143,6 +143,7 @@
   .ideas-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 @media (max-width: 900px) {
+  .hero-actions .button { padding-inline: 20px; }
   .l2-page .menu-toggle { display: inline-flex; gap: 6px; }
   #l2-nav { display: none; position: absolute; left: 0; right: 0; top: 100%; flex-direction: column; align-items: stretch; gap: 4px; padding: 12px 16px 18px; background: #050a0b; border-bottom: 1px solid #ffffff17; }
   #l2-nav.is-open { display: flex; }
@@ -165,13 +166,19 @@
   .wall-track.is-loop-ready { animation-duration: 42s; }
   .hero-content { padding-block: 44px 0; }
   .hero-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-  .hero-actions .button { padding: 0 10px; font-size: 15px; min-height: 52px; white-space: normal; text-align: center; }
+  .hero-actions .primary { grid-column: 1 / -1; }
+  .hero-actions .button { padding: 0 6px; font-size: 15px; min-height: 52px; white-space: normal; text-align: center; }
   .l2-section { padding-top: 64px; }
   .reward-card, .milestones, .optional-step { padding: 22px; }
   .milestones tbody th { width: 34%; }
   .ideas-grid { grid-template-columns: minmax(0, 1fr); }
   .start-actions .button { width: 100%; }
   .submission-dialog-heading { padding: 22px 20px 0; }
+}
+
+@media (max-width: 380px) {
+  .l2-page .brand img { width: 23vw; }
+  .l2-page .brand .sensecap-logo { width: 21vw; }
 }
 
 .l2-motion { position: absolute; right: 24px; bottom: 18px; z-index: 3; padding: 8px 12px; border: 1px solid #c4daac55; border-radius: 99px; background: #07110c99; color: #bbceab; font-size: 11px; }

@@ -4,13 +4,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#050a0b">
-  <meta name="description" content="Build with Wio Tracker L2 Pro. What could your L2 Pro become? Create. Share. Get rewarded.">
-  <title>Build with Wio Tracker L2 Pro · SenseCAP</title>
+  <meta name="description" content="Build with Wio Tracker L2. What could your L2 become? Create. Share. Get rewarded.">
+  <title>Build with Wio Tracker L2 · SenseCAP</title>
   <link rel="icon" href="./assets/seeed-favicon.ico" type="image/x-icon">
   <link rel="stylesheet" href="./base.css">
-  <link rel="stylesheet" href="./l2.css?v=20261014-wall">
+  <link rel="stylesheet" href="./l2.css?v=20261216-l2-buttons">
   <link rel="stylesheet" href="./forms.css">
-  <script type="module" src="./l2.js?v=20261113-fixed-showcase"></script>
+  <script type="module" src="./l2.js?v=20261216-l2-buttons"></script>
 </head>
 <body class="l2-page">
   <canvas id="mesh-background" aria-hidden="true"></canvas>
@@ -59,12 +59,13 @@
       </div>
       <div class="shell hero-content">
         <div class="hero-copy">
-          <h1 id="l2-title">Build with<br>Wio Tracker <span class="accent">L2 Pro</span></h1>
-          <p class="hero-text">What could your L2 Pro become? A pocket game console, a tool you wish existed, or something entirely your own.</p>
+          <h1 id="l2-title">Build with<br>Wio Tracker <span class="accent">L2</span></h1>
+          <p class="hero-text">What could your L2 become? A pocket game console, a tool you wish existed, or something entirely your own.</p>
           <p class="hero-refrain">Create. Share. Get rewarded.</p>
           <div class="hero-actions">
             <button class="button primary" type="button" data-open-project>Submit a Project</button>
-            <button class="button ghost" type="button" data-purchase disabled>Get Your L2 Pro</button>
+            <button class="button ghost" type="button" data-purchase="l2-pro" disabled>Get Your L2 Pro</button>
+            <button class="button ghost" type="button" data-purchase="l2" disabled>Get Your L2</button>
           </div>
           <p class="purchase-note" data-purchase-note>Purchase link coming soon.</p>
         </div>
@@ -136,7 +137,7 @@
     <section class="shell l2-section" id="start" aria-labelledby="start-title">
       <div class="l2-head"><h2 id="start-title">Start Building</h2></div>
       <div class="start-actions">
-        <button class="button primary" type="button" data-purchase disabled>Get your L2</button>
+        <button class="button primary" type="button" data-purchase="l2" disabled>Get your L2</button>
         <a class="button ghost" href="https://wiki.seeedstudio.com/meshtastic_wio_tracker_l2_intro/" target="_blank" rel="noopener noreferrer">View Technical Documentation <span aria-hidden="true">↗</span></a>
         <a class="button ghost" href="mailto:sensecap@seeed.cc">Contact us</a>
       </div>

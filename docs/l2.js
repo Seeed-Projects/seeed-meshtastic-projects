@@ -1,5 +1,5 @@
 import { mountProjectForm } from './project-form.js?v=20261105-required-email';
-import { L2, L2_SHOWCASE, MILESTONES, validPostUrl } from './l2-config.js?v=20261113-fixed-showcase';
+import { L2, L2_SHOWCASE, MILESTONES, validPostUrl } from './l2-config.js?v=20261216-l2-buttons';
 import { issueDraft, approvedL2Projects } from './form-utils.js';
 import { REPO_URL } from './config.js';
 import { encryptApprovalContact, approvalContactAvailable } from './notification-contact.js';
@@ -18,9 +18,19 @@ for(const dialog of document.querySelectorAll('dialog')) {
   dialog.querySelector('[data-close-dialog]').addEventListener('click',()=>dialog.close());
   dialog.addEventListener('click',event=>{const r=dialog.getBoundingClientRect();if(event.target===dialog && (event.clientX<r.left || event.clientX>r.right || event.clientY<r.top || event.clientY>r.bottom))dialog.close();});
 }
-if(L2.purchaseUrl) {
-  for(const button of document.querySelectorAll('[data-purchase]')){const a=document.createElement('a');a.href=L2.purchaseUrl;a.className=button.className;a.textContent=button.textContent;a.target='_blank';a.rel='noopener noreferrer';button.replaceWith(a);}
-  document.querySelectorAll('[data-purchase-note]').forEach(n=>n.hidden=true);
+for(const button of document.querySelectorAll('[data-purchase]')) {
+  const url=L2.purchaseUrls[button.dataset.purchase];
+  if(!url)continue;
+  const link=document.createElement('a');
+  link.href=url;
+  link.className=button.className;
+  link.textContent=button.textContent;
+  link.target='_blank';
+  link.rel='noopener noreferrer';
+  button.replaceWith(link);
+}
+for(const note of document.querySelectorAll('[data-purchase-note]')) {
+  note.hidden=!note.parentElement.querySelector('[data-purchase]:disabled');
 }
 $('l2-menu').addEventListener('click',()=>{$('l2-menu').setAttribute('aria-expanded',String($('l2-nav').classList.toggle('is-open')));});
 $('l2-nav').addEventListener('click',event=>{if(event.target.closest('a,button')){$('l2-nav').classList.remove('is-open');$('l2-menu').setAttribute('aria-expanded','false');}});
