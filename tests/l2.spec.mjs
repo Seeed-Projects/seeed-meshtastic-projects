@@ -8,14 +8,22 @@ const mockApproved=page=>page.route('**/data/projects.json',route=>route.fulfill
  {...approvedProject,id:'other-device',products:['T1000-E'],issueNumber:44},
 ]}));
 
+test('L2 hero and Start Building link to the named models',async({page})=>{
+ await page.goto('/l2.html');
+ await expect(page.getByRole('heading',{level:1,name:'Build with Wio Tracker L2',exact:true})).toBeVisible();
+ const hero=page.locator('.hero-actions');
+ const boardUrl='https://www.seeedstudio.com/Wio-Tracker-L2-for-Meshtastic-p-7059.html';
+ await expect(hero.locator('a.button.ghost')).toHaveText(['Get Your L2 Pro','Get Your L2']);
+ await expect(hero.getByRole('link',{name:'Get Your L2 Pro',exact:true})).toHaveAttribute('href','https://www.seeedstudio.com/Wio-Tracker-L2-Pro-for-Meshtastic-p-0000.html?utm_source=lab&utm_medium=activity&utm_campaign=L2');
+ await expect(hero.getByRole('link',{name:'Get Your L2',exact:true})).toHaveAttribute('href',boardUrl);
+ await expect(page.locator('#start').getByRole('link',{name:'Get your L2',exact:true})).toHaveAttribute('href',boardUrl);
+ await expect(page.locator('[data-purchase-note]:visible')).toHaveCount(0);
+});
+
 test('L2 project modal preserves drafts and clears back to activity defaults',async({page})=>{
  const errors=[];page.on('pageerror',e=>errors.push(e.message));
  await page.goto('/l2.html');
  await expect(page.locator('#project-submission')).toHaveCount(0);
- await expect(page.getByRole('heading',{name:'Build with Wio Tracker L2 Pro'})).toBeVisible();
- await expect(page.getByRole('link',{name:'Get Your L2 Pro',exact:true})).toHaveAttribute('href','https://www.seeedstudio.com/Wio-Tracker-L2-Pro-for-Meshtastic-p-0000.html?utm_source=lab&utm_medium=activity&utm_campaign=L2');
- await expect(page.getByRole('link',{name:'Get your L2',exact:true})).toHaveAttribute('href','https://www.seeedstudio.com/Wio-Tracker-L2-Pro-for-Meshtastic-p-0000.html?utm_source=lab&utm_medium=activity&utm_campaign=L2');
- await expect(page.locator('[data-purchase-note]:visible')).toHaveCount(0);
  await page.locator('[data-open-project]').first().click();await expect(page.locator('#l2-submit-dialog')).toBeVisible();
  await expect(page.locator('#project-form [name=email]')).toHaveAttribute('required','');
  await expect(page.locator('#project-email-help')).toContainText('We will not make your email address public.');
@@ -120,8 +128,13 @@ test('social drafts that exceed URL limits offer a copy handoff',async({page})=>
 
 test('L2 responsive layout and reduced motion',async({page})=>{
  await page.emulateMedia({reducedMotion:'reduce'});
- for(const width of [1440,390]){
+ for(const width of [1440,641,390,320]){
   await page.setViewportSize({width,height:1050});await page.goto('/l2.html');
+  const [submit,pro,board]=await page.locator('.hero-actions .button').evaluateAll(buttons=>buttons.map(el=>el.getBoundingClientRect()));
+  expect(board.top).toBe(pro.top);
+  expect(board.left).toBeGreaterThan(pro.right);
+  if(width<=640)expect(pro.top).toBeGreaterThan(submit.bottom);
+  else expect(pro.top).toBe(submit.top);
   await expect(page.locator('.steps li')).toHaveCount(3);await expect(page.locator('.milestones tbody tr')).toHaveCount(4);
   expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
   expect(await page.locator('body').innerText()).not.toMatch(/[\u3400-\u9fff]/);

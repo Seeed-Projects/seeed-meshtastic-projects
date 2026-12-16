@@ -1,8 +1,11 @@
 export const L2 = Object.freeze({
-  title: 'Build with Wio Tracker L2 Pro',
+  title: 'Build with Wio Tracker L2',
   activity: 'l2-pro',
   product: 'Wio Tracker L2 Pro',
-  purchaseUrl: 'https://www.seeedstudio.com/Wio-Tracker-L2-Pro-for-Meshtastic-p-0000.html?utm_source=lab&utm_medium=activity&utm_campaign=L2',
+  purchaseUrls: Object.freeze({
+    l2: 'https://www.seeedstudio.com/Wio-Tracker-L2-for-Meshtastic-p-7059.html',
+    'l2-pro': 'https://www.seeedstudio.com/Wio-Tracker-L2-Pro-for-Meshtastic-p-0000.html?utm_source=lab&utm_medium=activity&utm_campaign=L2',
+  }),
   wikiUrl: 'https://wiki.seeedstudio.com/meshtastic_wio_tracker_l2_intro/',
   contact: 'sensecap@seeed.cc',
   imageSource: 'https://files.seeedstudio.com/wiki/SenseCAP/Wio_Tracker_L2/L2First.png',
