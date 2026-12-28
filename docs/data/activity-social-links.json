@@ -1,1 +1,11 @@
-[]
+[
+  {
+    "project": "MC Term",
+    "author": "Bernhard Marker",
+    "projectUrl": "https://github.com/dabeani/meshcoreterm",
+    "submission": "https://github.com/Seeed-Projects/seeed-meshtastic-projects/issues/21",
+    "socialLinks": [
+      "https://www.youtube.com/@mcterm"
+    ]
+  }
+]

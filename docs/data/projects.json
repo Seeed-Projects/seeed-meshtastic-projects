@@ -1,5 +1,57 @@
 [
   {
+    "id": "community-21",
+    "title": "MC Term",
+    "author": "Bernhard Marker",
+    "description": "MeshCoreTerm (MC-Term); Retro Firmware based on the MeshCore SourceCode for LilyGo TDeck & T-Display P4, Seeedstudio Indicator & L2Pro, Heltec V4 & V3, EleCrow 3.5 & 7 -> growing!",
+    "image": "https://github.com/dabeani/meshcoreterm/blob/main/images/og-image.png",
+    "imageAlt": "MeshCore LoRa - Messaging when the grid goes dark. No internet. No cell tower. Just radio. Additional Services possible with Internet Support!",
+    "categories": [
+      "Firmware"
+    ],
+    "products": [
+      "Wio Tracker L2 Pro",
+      "XIAO ESP32S3 Kit"
+    ],
+    "devices": [
+      "Wio Tracker L2 Pro",
+      "XIAO ESP32S3 Kit"
+    ],
+    "tags": [
+      "Community build"
+    ],
+    "addedAt": "2026-12-28",
+    "url": "https://github.com/dabeani/meshcoreterm",
+    "setup": [
+      "Download the file for your device from the releases page (https://github.com/dabeani/meshcoreterm/releases). Check the file name:",
+      "| File | Device |",
+      "| firmware_tdeckplus_v… | LilyGO T-Deck | | firmware_indicatorpro_v… | Seeed SenseCAP Indicator | | firmware_elecrow35_v… | Elecrow CrowPanel 3.5″ | | firmware_elecrow7_v… | Elecrow CrowPanel 7″ | | firmware_heltecv4_v… | Heltec V4 with display | | firmware_tdisplayp4_v… | LilyGO T-Display P4 | | firmware_wiotrackerl2_v… | Seeed Wio Tracker L2 Pro | | firmware_elecrow50_v… | Elecrow CrowPanel Advance 5.0″ (hardware V1.2 / V1.3, untested preview) | | firmware_heltecv3_v… | Heltec V3 (WebUI-only) | | firmware_xiaos3wio_v… | Seeed XIAO ESP32S3 WIO (WebUI-only) |",
+      "Open  and choose Custom Firmware.",
+      "First installation: use the …-merged.bin file and do a full flash erase (this removes all settings).",
+      "Updating an existing install: use the file without -merged; no erase needed, settings are kept.",
+      "Flash, then wait: the first boot can take 1–2 minutes and the screen may flicker. That is normal.",
+      "New to MeshCore? Follow the Quick Start in the User Guide (https://github.com/dabeani/meshcoreterm/wiki/UserGuide).",
+      "SenseCAP Indicator: it has two chips. Also install the matching rp2040_indicator_v….uf2 from the same release once over USB (drag and drop onto the RP2040 drive); from v0.9.16 on the device updates its RP2040 part online (Mgmt → Update). An old RP2040 image can break SD storage, map tiles, sensors and the buzzer.",
+      "Seeed XIAO ESP32S3 WIO: install firmware_xiaos3wio_v…-merged.bin once with the full erase; it brings the larger storage for 350 contacts.",
+      "Antenna first: never power a LoRa device without its antenna attached."
+    ],
+    "resources": [
+      {
+        "label": "Project resources",
+        "url": "https://github.com/dabeani/meshcoreterm"
+      },
+      {
+        "label": "Resource 2",
+        "url": "https://mcterm.net/"
+      }
+    ],
+    "activity": "l2-pro",
+    "socialLinks": [
+      "https://www.youtube.com/@mcterm"
+    ],
+    "issueNumber": 21
+  },
+  {
     "id": "community-18",
     "title": "WioCraft",
     "author": "zxw19",
