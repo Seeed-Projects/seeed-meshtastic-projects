@@ -25,7 +25,7 @@
       "Off-grid messaging",
       "WebUI"
     ],
-    "addedAt": "2026-12-28",
+    "addedAt": "2026-12-02",
     "url": "https://github.com/dabeani/meshcoreterm",
     "setup": [
       "Attach the antenna before powering the radio. Download the matching firmware from Releases. Choose wiotrackerl2 for Wio Tracker L2 Pro or xiaos3wio for XIAO ESP32S3 with Wio-SX1262.",
