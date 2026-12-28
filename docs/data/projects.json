@@ -3,9 +3,9 @@
     "id": "community-21",
     "title": "MC Term",
     "author": "Bernhard Marker",
-    "description": "MeshCoreTerm (MC-Term); Retro Firmware based on the MeshCore SourceCode for LilyGo TDeck & T-Display P4, Seeedstudio Indicator & L2Pro, Heltec V4 & V3, EleCrow 3.5 & 7 -> growing!",
-    "image": "https://github.com/dabeani/meshcoreterm/blob/main/images/og-image.png",
-    "imageAlt": "MeshCore LoRa - Messaging when the grid goes dark. No internet. No cell tower. Just radio. Additional Services possible with Internet Support!",
+    "description": "Send direct messages and chat on MeshCore channels from the Wio Tracker L2 Pro touchscreen, even without a phone or internet connection. Trace a message’s route on the map or check sensor readings. On the XIAO ESP32S3 with Wio-SX1262, use the browser interface over Wi-Fi.",
+    "image": "https://raw.githubusercontent.com/dabeani/meshcoreterm/main/images/og-image.png",
+    "imageAlt": "MC Term logo above a nighttime skyline with radio nodes linked across rooftops.",
     "categories": [
       "Firmware"
     ],
@@ -14,35 +14,45 @@
       "XIAO ESP32S3 Kit"
     ],
     "devices": [
-      "Wio Tracker L2 Pro",
-      "XIAO ESP32S3 Kit"
+      "Wio Tracker L2 Pro (touchscreen and WebUI)",
+      "XIAO ESP32S3 with Wio-SX1262 (WebUI only)"
     ],
     "tags": [
-      "Community build"
+      "Community build",
+      "MeshCoreTerm",
+      "MeshCore",
+      "LoRa",
+      "Off-grid messaging",
+      "WebUI"
     ],
     "addedAt": "2026-12-28",
     "url": "https://github.com/dabeani/meshcoreterm",
     "setup": [
-      "Download the file for your device from the releases page (https://github.com/dabeani/meshcoreterm/releases). Check the file name:",
-      "| File | Device |",
-      "| firmware_tdeckplus_v… | LilyGO T-Deck | | firmware_indicatorpro_v… | Seeed SenseCAP Indicator | | firmware_elecrow35_v… | Elecrow CrowPanel 3.5″ | | firmware_elecrow7_v… | Elecrow CrowPanel 7″ | | firmware_heltecv4_v… | Heltec V4 with display | | firmware_tdisplayp4_v… | LilyGO T-Display P4 | | firmware_wiotrackerl2_v… | Seeed Wio Tracker L2 Pro | | firmware_elecrow50_v… | Elecrow CrowPanel Advance 5.0″ (hardware V1.2 / V1.3, untested preview) | | firmware_heltecv3_v… | Heltec V3 (WebUI-only) | | firmware_xiaos3wio_v… | Seeed XIAO ESP32S3 WIO (WebUI-only) |",
-      "Open  and choose Custom Firmware.",
-      "First installation: use the …-merged.bin file and do a full flash erase (this removes all settings).",
-      "Updating an existing install: use the file without -merged; no erase needed, settings are kept.",
-      "Flash, then wait: the first boot can take 1–2 minutes and the screen may flicker. That is normal.",
-      "New to MeshCore? Follow the Quick Start in the User Guide (https://github.com/dabeani/meshcoreterm/wiki/UserGuide).",
-      "SenseCAP Indicator: it has two chips. Also install the matching rp2040_indicator_v….uf2 from the same release once over USB (drag and drop onto the RP2040 drive); from v0.9.16 on the device updates its RP2040 part online (Mgmt → Update). An old RP2040 image can break SD storage, map tiles, sensors and the buzzer.",
-      "Seeed XIAO ESP32S3 WIO: install firmware_xiaos3wio_v…-merged.bin once with the full erase; it brings the larger storage for 350 contacts.",
-      "Antenna first: never power a LoRa device without its antenna attached."
+      "Attach the antenna before powering the radio. Download the matching firmware from Releases. Choose wiotrackerl2 for Wio Tracker L2 Pro or xiaos3wio for XIAO ESP32S3 with Wio-SX1262.",
+      "For a first install, connect over USB and choose Custom Firmware in MeshCore Flasher. Select the file ending in -merged.bin and enable full erase. This deletes existing settings. Allow up to two minutes for the first boot.",
+      "Set the radio region for your location. On L2 Pro, open Channels or Contacts to send a message. On XIAO, triple-click the button to switch from Bluetooth to Wi-Fi, then follow the user guide to open the WebUI.",
+      "For updates, check the release notes for storage changes before using the standard .bin file without erasing. XIAO devices upgrading from before v0.9.16 need a one-time full erase with the merged image."
     ],
     "resources": [
       {
-        "label": "Project resources",
-        "url": "https://github.com/dabeani/meshcoreterm"
+        "label": "MC Term website",
+        "url": "https://mcterm.net/"
       },
       {
-        "label": "Resource 2",
-        "url": "https://mcterm.net/"
+        "label": "Firmware releases",
+        "url": "https://github.com/dabeani/meshcoreterm/releases/latest"
+      },
+      {
+        "label": "User guide",
+        "url": "https://github.com/dabeani/meshcoreterm/wiki/UserGuide"
+      },
+      {
+        "label": "MeshCore Flasher",
+        "url": "https://flasher.meshcore.io/"
+      },
+      {
+        "label": "GitHub & supported devices",
+        "url": "https://github.com/dabeani/meshcoreterm"
       }
     ],
     "activity": "l2-pro",
